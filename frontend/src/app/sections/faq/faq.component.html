@@ -1,0 +1,23 @@
+<section class="faq" id="faq">
+  <div class="container grid">
+    <div class="head" appReveal>
+      <span class="eyebrow">الأسئلة الشائعة</span>
+      <h2 class="section-title">كل ما تحتاج معرفته</h2>
+      <p>إجابات رسمية من الأسئلة الشائعة لإكسبو 2030 الرياض (مايو 2026).</p>
+    </div>
+
+    <div class="list" appReveal>
+      @for (q of items(); track q.id) {
+        <div class="item" [class.open]="open() === $index">
+          <button (click)="toggle($index)" [attr.aria-expanded]="open() === $index" [attr.aria-controls]="'faq-' + q.id">
+            <span>{{ q.question }}</span>
+            <i aria-hidden="true"></i>
+          </button>
+          <div class="answer" [id]="'faq-' + q.id" role="region">
+            <div><p>{{ q.answer }}</p></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
