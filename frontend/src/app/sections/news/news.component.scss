@@ -1,0 +1,46 @@
+.news { background: #fff; padding-block: 130px; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; h2 { margin-top: 12px; } }
+.btn.sm { height: 40px; font-size: 13px; padding: 0 18px; }
+.filters {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px;
+  button {
+    height: 34px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: none; font-size: 12px; cursor: pointer; color: var(--ink); transition: .25s;
+    &:hover { border-color: var(--ink); }
+    &.on { background: var(--green-800); color: #fff; border-color: var(--green-800); }
+  }
+}
+.list { list-style: none; padding: 0; margin: 32px 0 0; }
+li { border-bottom: 1px solid var(--line); transition: background .35s, color .35s; }
+li a {
+  display: grid; grid-template-columns: auto 110px 1fr 200px 30px; align-items: center; gap: 24px;
+  padding: 26px 24px;
+}
+.thumb {
+  width: 0; height: 66px; overflow: hidden; border-radius: 8px; transition: width .45s ease;
+  img { width: 100px; height: 66px; object-fit: cover; }
+}
+time { font-size: 12px; opacity: .6; }
+h3 { font-size: 19px; font-weight: 600; line-height: 1.6; }
+.cat {
+  font-size: 12px; opacity: .65; display: inline-flex; align-items: center; gap: 6px;
+  &::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+}
+.arrow { font-size: 18px; justify-self: end; transition: transform .35s; }
+li.on {
+  background: var(--green-800); color: #fff;
+  .thumb { width: 100px; }
+  .arrow { transform: translateX(-6px); }
+}
+.empty { padding: 40px 24px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .news { padding-block: 100px; }
+  li a { grid-template-columns: 1fr 24px; gap: 8px; padding: 22px 14px; }
+  .thumb { grid-column: 1 / -1; }
+  li.on .thumb { width: 100%; height: 180px; img { width: 100%; height: 180px; } }
+  time { grid-row: 2; }
+  h3 { grid-column: 1; font-size: 17px; }
+  .cat { display: none; }
+  .arrow { grid-row: 3; grid-column: 2; }
+}

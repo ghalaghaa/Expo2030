@@ -1,0 +1,25 @@
+<section class="newsletter" id="newsletter">
+  <div class="container grid">
+    <div class="text">
+      <span class="eyebrow light">النشرة الإخبارية</span>
+      <h2 class="section-title">من هنا يبدأ المستقبل.</h2>
+      <p>تابع رحلتنا نحو إكسبو 2030 الرياض. احصل على آخر المستجدات وفرص المشاركة، بينما نستعد لاستقبال العالم في 2030.</p>
+
+      <form (ngSubmit)="submit()" #f="ngForm">
+        <input type="email" name="email" [(ngModel)]="email" required email
+               placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني">
+        <button class="btn btn-mint" [disabled]="f.invalid || sending()">
+          {{ sending() ? 'جارٍ الإرسال…' : 'اشترك الآن' }} <span>←</span>
+        </button>
+      </form>
+      @if (result(); as r) {
+        <p class="msg" [class.err]="!r.ok" role="status">{{ r.message }}</p>
+      }
+      <small>بالاشتراك، توافق على سياسة الخصوصية.</small>
+    </div>
+
+    <div class="art" aria-hidden="true">
+      <span class="logo-x x1"></span><span class="logo-x x2"></span><span class="logo-x x3"></span>
+    </div>
+  </div>
+</section>

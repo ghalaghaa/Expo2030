@@ -1,0 +1,26 @@
+<section class="participate" id="participate">
+  <div class="container">
+    <div class="head" appReveal>
+      <div>
+        <span class="eyebrow">شارك في صناعة الغد</span>
+        <h2 class="section-title">كن جزءًا من حدث عالمي.</h2>
+        <p>إكسبو 2030 الرياض هو منصة للجميع: دول ومبتكرون ومنظمات ومتطوعون وكل من يطمح لبناء مستقبل أفضل.</p>
+      </div>
+      <a href="#" class="btn btn-outline-dark sm">جميع فرص المشاركة <span>←</span></a>
+    </div>
+
+    <ul class="rows" appReveal>
+      @for (o of options(); track o.id) {
+        <li>
+          <a href="#">
+            <span class="bg" [style.background-image]="'url(' + o.imageUrl + ')'"></span>
+            <span class="num">{{ pad($index) }}</span>
+            <h3>{{ o.title }}</h3>
+            <p>{{ o.description }}</p>
+            <span class="arrow">←</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

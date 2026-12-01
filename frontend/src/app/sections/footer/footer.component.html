@@ -1,0 +1,28 @@
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">
+          <span class="logo-x"></span>
+          <span class="name"><small>إكسبو 2030</small><strong>الرياض</strong></span>
+        </div>
+        <p>نجمع العالم لصناعة مستقبل الغد.</p>
+        <p class="muted">الرياض، المملكة العربية السعودية</p>
+      </div>
+      @for (c of columns; track c.title) {
+        <div class="col">
+          <h4>{{ c.title }}</h4>
+          @for (l of c.links; track l) { <a href="#">{{ l }}</a> }
+        </div>
+      }
+      <div class="col bie">
+        <h4>المكتب الدولي للمعارض</h4>
+        <p>يعد المكتب الدولي للمعارض المنظمة الحكومية الدولية المسؤولة عن الإشراف على معارض إكسبو الدولية وتنظيمها، وقد تأسس بموجب اتفاقية باريس لعام 1928.</p>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© {{ year }} إكسبو 2030 الرياض. جميع الحقوق محفوظة.</span>
+      <span><a href="#">الشروط والأحكام</a> / <a href="#">سياسة الخصوصية</a></span>
+    </div>
+  </div>
+</footer>

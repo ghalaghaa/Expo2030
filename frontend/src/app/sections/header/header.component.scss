@@ -1,0 +1,53 @@
+.header {
+  position: fixed; inset: 18px 0 auto; z-index: 50;
+  width: min(1240px, 100% - 64px); margin-inline: auto;
+  --fg: var(--ink);
+  &.dark { --fg: #fff; }
+}
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  height: 64px; padding: 0 22px; border-radius: 999px;
+  background: rgba(250, 248, 242, .88);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  color: var(--fg);
+  transition: background .35s, color .35s;
+  .dark & { background: rgba(255, 255, 255, .14); box-shadow: none; border: 1px solid rgba(255,255,255,.18); }
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.mark { width: 32px; color: var(--green-900); .dark & { color: #fff; } }
+.sep { width: 1px; height: 28px; background: currentColor; opacity: .25; }
+.name {
+  display: flex; flex-direction: column; line-height: 1.05;
+  small { font-size: 9px; opacity: .7; }
+  strong { font-size: 19px; font-weight: 700; }
+  &.sub strong { font-size: 13px; font-weight: 500; }
+}
+.nav {
+  display: flex; gap: 30px; font-size: 14px;
+  a { opacity: .85; transition: opacity .2s; &:hover { opacity: 1; } }
+}
+.actions { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+.icon { background: none; border: 0; color: inherit; cursor: pointer; padding: 4px; display: grid; }
+.contact {
+  height: 36px; padding: 0 18px; border-radius: 999px; display: inline-flex; align-items: center;
+  border: 1.5px solid currentColor; font-weight: 600; transition: background .2s, color .2s;
+  &:hover { background: var(--fg); color: var(--green-900); }
+}
+.burger { display: none; }
+
+@media (max-width: 960px) {
+  .header { width: calc(100% - 24px); inset-block-start: 12px; }
+  .bar { height: 56px; padding: 0 16px; }
+  .name.sub, .sep + .name + .name { display: none; }
+  .lang, .contact { display: none; }
+  .burger { display: grid; }
+  .nav {
+    position: absolute; inset: 66px 0 auto; flex-direction: column; gap: 0;
+    background: var(--beige); color: var(--ink); border-radius: 20px; padding: 8px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.15);
+    opacity: 0; pointer-events: none; transform: translateY(-8px); transition: .25s;
+    a { padding: 14px 16px; border-radius: 12px; &:hover { background: var(--beige-dark); } }
+    &.open { opacity: 1; pointer-events: auto; transform: none; }
+  }
+}

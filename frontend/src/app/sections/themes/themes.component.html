@@ -1,0 +1,51 @@
+<section class="themes" id="explore">
+  <div class="pattern" aria-hidden="true"></div>
+  <div class="container">
+    <div class="head" appReveal>
+      <span class="eyebrow light">اكتشف الوجهة</span>
+      <h2 class="section-title">العالم في مكان واحد.</h2>
+      <p>
+        وجهة تجمع الثقافات والابتكارات والتجارب، موزّعة على خمسة أحياء لكل موضوع من موضوعات
+        «رؤية للمستقبل». مرّر المؤشر فوق الخريطة.
+      </p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      @for (t of themes(); track t.id) {
+        <button role="tab" [class.on]="$index === active()" (click)="toggle($index)"
+                [attr.aria-selected]="$index === active()">
+          <i [style.background]="t.color"></i>{{ t.title }}
+        </button>
+      }
+    </div>
+
+    <div class="map" appReveal (mouseleave)="active.set(-1)">
+      <img src="assets/images/map.jpg" alt="خريطة موقع إكسبو 2030 الرياض وأحياؤه الخمسة">
+      <div class="spot" [style.background]="spotlight()"></div>
+      @for (t of themes(); track t.id) {
+        <button class="zone" [class.on]="$index === active()"
+                [style.left.%]="pins[$index].x" [style.top.%]="pins[$index].y" [style.--c]="t.color"
+                (mouseenter)="active.set($index)" (focus)="active.set($index)" (click)="toggle($index)"
+                [attr.aria-label]="t.title"></button>
+      }
+
+      <div class="card">
+        @if (current(); as t) {
+          @for (k of [active()]; track k) {
+            <div class="body">
+              <span class="count"><i [style.background]="t.color"></i>الموضوع {{ active() + 1 }} من {{ themes().length }}</span>
+              <h3>{{ t.title }}</h3>
+              <p>{{ t.description }}</p>
+            </div>
+          }
+        } @else {
+          <div class="body">
+            <span class="count"><i style="background: var(--mint)"></i>الموضوع الرئيسي</span>
+            <h3>رؤية للمستقبل</h3>
+            <p>خمسة موضوعات تشكّل أحياء الموقع: التقنيات، والإنسانية، والثقافة، والتعاون، والأرض.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
