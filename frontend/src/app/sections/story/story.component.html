@@ -1,0 +1,35 @@
+<section class="story" #sec aria-label="قصة إكسبو" [style.height.vh]="chapters().length * 100 + 100">
+  <div class="pin">
+    <div class="scenes">
+      @for (c of chapters(); track c.id) {
+        <figure class="scene" [style.clip-path]="clip($index)" [class.hidden]="reveal($index) === 0">
+          <img [src]="c.imageUrl" alt="" [style.transform]="'scale(' + (1.12 - reveal($index) * 0.12) + ')'">
+        </figure>
+      }
+    </div>
+    <div class="shade"></div>
+    <span class="logo-x big-x" aria-hidden="true" [style.transform]="'translate(-50%, -50%) rotate(' + pos() * 8 + 'deg) translateX(' + pos() * -6 + 'vw)'"></span>
+
+    <div class="container copy">
+      @if (current(); as c) {
+        @for (k of [active()]; track k) {
+          <div class="chapter">
+            <span class="label">{{ pad(k) }} <i></i> الفصل</span>
+            <b class="figure" dir="ltr">{{ c.figure }}</b>
+            <h2>{{ c.title }}</h2>
+            <p>{{ c.text }}</p>
+          </div>
+        }
+      }
+    </div>
+
+    <nav class="rail" aria-label="فصول القصة">
+      <span class="bar"><i [style.height.%]="(pos() / (chapters().length - 1 || 1)) * 100"></i></span>
+      @for (c of chapters(); track c.id) {
+        <button [class.on]="$index === active()" (click)="go($index)">{{ pad($index) }}</button>
+      }
+    </nav>
+
+    <span class="hint" [class.gone]="pos() > 0.05">مرّر لتبدأ القصة ↓</span>
+  </div>
+</section>

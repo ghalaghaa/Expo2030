@@ -1,0 +1,24 @@
+<section class="about" id="about">
+  <div class="strip" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="intro" appReveal>
+      <span class="eyebrow">عن المعرض</span>
+      <h2 class="section-title">منصة عالمية لكل من يصنع المستقبل</h2>
+      <p>
+        إكسبو 2030 الرياض يجمع الدول والمبتكرين والمؤسسات والمتطوعين في مكان واحد، لتبادل
+        الأفكار وبناء حلول لغدٍ أفضل للإنسان والكوكب.
+      </p>
+    </div>
+
+    <div class="stats" appReveal>
+      @for (s of stats(); track s.id) {
+        <div class="stat">
+          <span class="gem" aria-hidden="true"></span>
+          <b dir="ltr">{{ s.value }}</b>
+          <small>{{ s.label }}</small>
+        </div>
+      }
+    </div>
+  </div>
+</section>

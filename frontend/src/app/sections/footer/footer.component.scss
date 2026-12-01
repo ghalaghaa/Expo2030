@@ -1,0 +1,24 @@
+.footer { background: var(--green-900); color: #fff; }
+.top {
+  display: grid; grid-template-columns: 1.3fr repeat(3, 1fr) 1.4fr; gap: 36px;
+  padding-block: 60px; border-top: 1px solid rgba(255,255,255,.12);
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  .logo-x { width: 36px; color: #fff; }
+  .name { display: flex; flex-direction: column; line-height: 1.05; }
+  small { font-size: 9px; opacity: .7; } strong { font-size: 20px; }
+}
+.brand p { margin-top: 14px; font-size: 13px; opacity: .85; }
+.brand .muted { margin-top: 6px; opacity: .55; }
+.col {
+  display: flex; flex-direction: column; gap: 10px;
+  h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+  a { font-size: 13px; opacity: .65; transition: opacity .2s; &:hover { opacity: 1; } }
+}
+.bie p { font-size: 12.5px; line-height: 1.8; opacity: .6; }
+.bottom {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding-block: 22px; font-size: 12px; opacity: .55; border-top: 1px solid rgba(255,255,255,.12);
+}
+@media (max-width: 960px) { .top { grid-template-columns: 1fr 1fr; } .brand, .bie { grid-column: 1 / -1; } }
