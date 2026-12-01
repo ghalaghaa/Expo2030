@@ -1,0 +1,80 @@
+:root {
+  --green-900: #0B3D2E;
+  --green-800: #0F4A38;
+  --green-700: #1B6B4A;
+  --green-600: #1B6B4A;
+  --leaf: #3E9A5F;
+  --mint: #5CC3A0;
+  --mint-light: #8fdcc0;
+  --beige: #F6F1E7;
+  --beige-dark: #E3DCCD;
+  --ink: #10241C;
+  --muted: #5B6B64;
+  --line: #E3DCCD;
+  --radius: 22px;
+  --container: 1280px;
+  --font: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--beige);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+h1, h2, h3, p { margin: 0; }
+
+.container {
+  width: min(var(--container), 100% - 64px);
+  margin-inline: auto;
+}
+@media (max-width: 640px) {
+  .container { width: calc(100% - 32px); }
+}
+
+/* Small "• label" eyebrow above section titles */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--green-600); font-weight: 500;
+  &::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 700; line-height: 1.25; letter-spacing: -.5px;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 46px; padding: 0 24px; border-radius: 999px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background .25s, color .25s, border-color .25s, transform .25s;
+  &:hover { transform: translateY(-2px); }
+}
+.btn-mint { background: var(--mint); color: var(--green-900); &:hover { background: var(--mint-light); } }
+.btn-outline-light { border-color: rgba(255,255,255,.7); color: #fff; &:hover { background: #fff; color: var(--ink); } }
+.btn-outline-dark { border-color: var(--ink); color: var(--ink); &:hover { background: var(--ink); color: #fff; } }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* The Expo "X" mark, recoloured with currentColor */
+.logo-x {
+  display: inline-block; aspect-ratio: 1009 / 1016; background: currentColor;
+  -webkit-mask: url('/assets/images/logo-x.svg') center / contain no-repeat;
+  mask: url('/assets/images/logo-x.svg') center / contain no-repeat;
+}
+.eyebrow::before { border-radius: 0; transform: rotate(45deg); width: 6px; height: 6px; }
