@@ -6,7 +6,9 @@ export type Lang = 'ar' | 'en';
 /** All interface text, in both languages. Content from the API is localised by the backend. */
 const DICT = {
   ar: {
-    'site.title': 'إكسبو 2030 الرياض',
+    'site.title': 'إكسبو 2030 الرياض — مشروع تعليمي',
+    'edu.badge': 'مشروع تعليمي — غير تابع لإكسبو 2030 الرياض',
+    'edu.official': 'الموقع الرسمي',
     'brand.top': 'إكسبو 2030', 'brand.name': 'الرياض', 'brand.subTop': 'إكسبو', 'brand.sub': 'الدولي',
     'nav.about': 'عن المعرض الدولي', 'nav.participate': 'شارك معنا', 'nav.news': 'الأخبار', 'nav.faq': 'الأسئلة الشائعة',
     'nav.search': 'بحث', 'nav.menu': 'القائمة', 'nav.contact': 'تواصل معنا', 'nav.switch': 'EN', 'nav.switchLabel': 'English',
@@ -45,7 +47,7 @@ const DICT = {
     'nl.eyebrow': 'النشرة الإخبارية', 'nl.title': 'من هنا يبدأ المستقبل.',
     'nl.text': 'تابع رحلتنا نحو إكسبو 2030 الرياض. احصل على آخر المستجدات وفرص المشاركة، بينما نستعد لاستقبال العالم في 2030.',
     'nl.placeholder': 'بريدك الإلكتروني', 'nl.subscribe': 'اشترك الآن', 'nl.sending': 'جارٍ الإرسال…',
-    'nl.consent': 'بالاشتراك، توافق على سياسة الخصوصية.', 'nl.error': 'تعذّر الاشتراك، حاول مرة أخرى.',
+    'nl.consent': 'هذا نموذج تجريبي ضمن مشروع تعليمي، ولا يُحفظ أي بريد إلكتروني.', 'nl.error': 'تعذّر الاشتراك، حاول مرة أخرى.',
 
     'footer.tagline': 'نجمع العالم لصناعة مستقبل الغد.', 'footer.location': 'الرياض، المملكة العربية السعودية',
     'footer.col1': 'كن جزءًا من الحدث', 'footer.col1.links': 'فرص المشاركة|الشراكات التجارية|تسجيل الموردين',
@@ -53,10 +55,12 @@ const DICT = {
     'footer.col3': 'تابعنا', 'footer.col3.links': 'لينكدإن ↗|إنستغرام ↗|منصة إكس ↗',
     'footer.bie': 'المكتب الدولي للمعارض',
     'footer.bieText': 'يعد المكتب الدولي للمعارض المنظمة الحكومية الدولية المسؤولة عن الإشراف على معارض إكسبو الدولية وتنظيمها، وقد تأسس بموجب اتفاقية باريس لعام 1928.',
-    'footer.rights': 'إكسبو 2030 الرياض. جميع الحقوق محفوظة.', 'footer.terms': 'الشروط والأحكام', 'footer.privacy': 'سياسة الخصوصية',
+    'footer.rights': 'مشروع تعليمي لأغراض أكاديمية فقط، غير تابع لإكسبو 2030 الرياض أو المكتب الدولي للمعارض. الصور والعلامات ملك لأصحابها.', 'footer.terms': 'الشروط والأحكام', 'footer.privacy': 'سياسة الخصوصية',
   },
   en: {
-    'site.title': 'Expo 2030 Riyadh',
+    'site.title': 'Expo 2030 Riyadh — Educational project',
+    'edu.badge': 'Educational project — not affiliated with Expo 2030 Riyadh',
+    'edu.official': 'Official site',
     'brand.top': 'EXPO 2030', 'brand.name': 'RIYADH', 'brand.subTop': 'WORLD', 'brand.sub': 'EXPO',
     'nav.about': 'About the World Expo', 'nav.participate': 'Participate', 'nav.news': 'News', 'nav.faq': 'FAQ',
     'nav.search': 'Search', 'nav.menu': 'Menu', 'nav.contact': 'Contact us', 'nav.switch': 'ع', 'nav.switchLabel': 'العربية',
@@ -95,7 +99,7 @@ const DICT = {
     'nl.eyebrow': 'Newsletter', 'nl.title': 'The future starts here.',
     'nl.text': 'Follow our journey to Expo 2030 Riyadh. Get the latest updates and opportunities to take part as we get ready to welcome the world in 2030.',
     'nl.placeholder': 'Your email address', 'nl.subscribe': 'Subscribe', 'nl.sending': 'Sending…',
-    'nl.consent': 'By subscribing, you agree to the privacy policy.', 'nl.error': 'Could not subscribe. Please try again.',
+    'nl.consent': 'This is a demo form in an educational project. No email addresses are stored.', 'nl.error': 'Could not subscribe. Please try again.',
 
     'footer.tagline': 'Bringing the world together to shape tomorrow.', 'footer.location': 'Riyadh, Kingdom of Saudi Arabia',
     'footer.col1': 'Be part of it', 'footer.col1.links': 'Participation opportunities|Business partnerships|Supplier registration',
@@ -103,7 +107,7 @@ const DICT = {
     'footer.col3': 'Follow us', 'footer.col3.links': 'LinkedIn ↗|Instagram ↗|X ↗',
     'footer.bie': 'Bureau International des Expositions',
     'footer.bieText': 'The BIE is the intergovernmental organisation responsible for overseeing and regulating World Expos. It was established by the Paris Convention of 1928.',
-    'footer.rights': 'Expo 2030 Riyadh. All rights reserved.', 'footer.terms': 'Terms & conditions', 'footer.privacy': 'Privacy policy',
+    'footer.rights': 'An educational project for academic purposes only, not affiliated with Expo 2030 Riyadh or the BIE. Images and marks belong to their owners.', 'footer.terms': 'Terms & conditions', 'footer.privacy': 'Privacy policy',
   },
 } as const;
 
