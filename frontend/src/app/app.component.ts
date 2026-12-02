@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { I18nService } from './core/i18n.service';
 import { HeaderComponent } from './sections/header/header.component';
 import { HeroComponent } from './sections/hero/hero.component';
 import { AboutComponent } from './sections/about/about.component';
@@ -32,6 +33,24 @@ import { FooterComponent } from './sections/footer/footer.component';
       <app-newsletter />
     </main>
     <app-footer />
+    <aside class="edu-badge" role="note">
+      <span class="dot" aria-hidden="true"></span>
+      {{ i18n.t('edu.badge') }}
+      <a href="https://www.expo2030riyadh.sa" target="_blank" rel="noopener">{{ i18n.t('edu.official') }} ↗</a>
+    </aside>
   `,
+  styles: [`
+    .edu-badge {
+      position: fixed; z-index: 60; bottom: 16px; inset-inline-start: 16px;
+      display: flex; align-items: center; gap: 8px; max-width: calc(100% - 32px);
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; line-height: 1.4;
+      background: rgba(16, 36, 28, .88); color: #fff; backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    }
+    .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #E3B23C; }
+    a { color: #8fdcc0; text-decoration: underline; white-space: nowrap; }
+  `],
 })
-export class AppComponent {}
+export class AppComponent {
+  i18n = inject(I18nService);
+}
