@@ -22,6 +22,14 @@ npm start                  # http://localhost:4200  (يحوّل /api تلقائ�
 - نصوص الواجهة: `frontend/src/app/core/i18n.service.ts`
 - المحتوى (الأخبار، الأسئلة، …): من الباك إند، وكل endpoint يقبل `?lang=ar|en` (الافتراضي عربي)
 
+## النشر (Render)
+الموقع كامل (Angular + Spring Boot) يتبني في صورة Docker وحدة (`Dockerfile`) ويشتغل كخدمة وحدة برابط واحد.
+1. سجّل في https://render.com بحساب GitHub
+2. **New → Blueprint** واختر الريبو؛ Render يقرأ `render.yaml` تلقائياً
+3. **Apply**، وبعد ما يخلص البناء يطلع لك الرابط
+
+> مشروع تعليمي غير تابع لإكسبو 2030 الرياض. التصميم: Linah Albugami · التطوير: Ghala Alnemari
+
 ## الـ APIs
 | Method | Path | الوصف |
 |---|---|---|

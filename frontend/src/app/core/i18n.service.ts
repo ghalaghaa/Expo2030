@@ -56,8 +56,8 @@ const DICT = {
     'footer.bie': 'المكتب الدولي للمعارض',
     'footer.bieText': 'يعد المكتب الدولي للمعارض المنظمة الحكومية الدولية المسؤولة عن الإشراف على معارض إكسبو الدولية وتنظيمها، وقد تأسس بموجب اتفاقية باريس لعام 1928.',
     'footer.rights': 'مشروع تعليمي لأغراض أكاديمية فقط، غير تابع لإكسبو 2030 الرياض أو المكتب الدولي للمعارض. الصور والعلامات ملك لأصحابها.', 'footer.terms': 'الشروط والأحكام', 'footer.privacy': 'سياسة الخصوصية',
-    'credits.design': 'تصميم UI/UX', 'credits.designer': 'لينة',
-    'credits.dev': 'تطوير Full-Stack', 'credits.developer': 'غلا',
+    'credits.design': 'تصميم UI/UX', 'credits.designer': 'لينة البقمي',
+    'credits.dev': 'تطوير Full-Stack', 'credits.developer': 'غلا النمري',
   },
   en: {
     'site.title': 'Expo 2030 Riyadh — Educational project',
@@ -110,8 +110,8 @@ const DICT = {
     'footer.bie': 'Bureau International des Expositions',
     'footer.bieText': 'The BIE is the intergovernmental organisation responsible for overseeing and regulating World Expos. It was established by the Paris Convention of 1928.',
     'footer.rights': 'An educational project for academic purposes only, not affiliated with Expo 2030 Riyadh or the BIE. Images and marks belong to their owners.', 'footer.terms': 'Terms & conditions', 'footer.privacy': 'Privacy policy',
-    'credits.design': 'UI/UX Design', 'credits.designer': 'Linah',
-    'credits.dev': 'Full-Stack Development', 'credits.developer': 'Ghala',
+    'credits.design': 'UI/UX Design', 'credits.designer': 'Linah Albugami',
+    'credits.dev': 'Full-Stack Development', 'credits.developer': 'Ghala Alnemari',
   },
 } as const;
 
