@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ContentService } from '../../core/content.service';
 import { RevealDirective } from '../../core/reveal.directive';
+import { I18nService } from '../../core/i18n.service';
 
 @Component({
   selector: 'app-themes',
@@ -11,6 +12,7 @@ import { RevealDirective } from '../../core/reveal.directive';
   styleUrl: './themes.component.scss',
 })
 export class ThemesComponent {
+  i18n = inject(I18nService);
   themes = toSignal(inject(ContentService).themes(), { initialValue: [] });
   /** -1 shows the overall theme card ("رؤية للمستقبل"). */
   active = signal(-1);

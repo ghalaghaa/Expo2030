@@ -3,30 +3,31 @@
   <div class="shade"></div>
 
   <div class="container content">
-    <h1 class="title">
-      @for (w of titleWords; track $index) {
-        <span class="w" [style.animation-delay.ms]="150 + $index * 90">{{ w }}</span>{{ ' ' }}
-        @if (w === 'العالم') { <br> }
-      }
-    </h1>
-    <p class="lead">
-      من الأفكار إلى الإنجازات، نصنع الغد. ستة أشهر تستضيف فيها الرياض 197 دولة وأكثر
-      من 42 مليون زيارة تحت شعار «رؤية للمستقبل».
-    </p>
-    <div class="ctas">
-      <a href="#participate" class="btn btn-mint">شارك معنا</a>
-      <a href="#explore" class="btn btn-outline-light">استكشف المعرض</a>
-    </div>
-
-    <div class="countdown">
-      <span class="caption">العد التنازلي إلى 1 أكتوبر 2030</span>
-      <div class="units">
-        <div class="unit"><b>{{ pad(countdown().years) }}</b><small>سنوات</small></div>
-        <i>:</i>
-        <div class="unit"><b>{{ pad(countdown().months) }}</b><small>أشهر</small></div>
-        <i>:</i>
-        <div class="unit"><b>{{ pad(countdown().days) }}</b><small>أيام</small></div>
+    @for (lang of [i18n.lang()]; track lang) {
+      <h1 class="title">
+        @for (line of titleLines(); track $index; let l = $index) {
+          @for (w of line; track $index) {
+            <span class="w" [style.animation-delay.ms]="150 + (l * 4 + $index) * 90">{{ w }}</span>{{ ' ' }}
+          }
+          @if (l < titleLines().length - 1) { <br> }
+        }
+      </h1>
+      <p class="lead">{{ i18n.t('hero.lead') }}</p>
+      <div class="ctas">
+        <a href="#participate" class="btn btn-mint">{{ i18n.t('hero.join') }}</a>
+        <a href="#explore" class="btn btn-outline-light">{{ i18n.t('hero.explore') }}</a>
       </div>
-    </div>
+
+      <div class="countdown">
+        <span class="caption">{{ i18n.t('hero.countdown') }}</span>
+        <div class="units">
+          <div class="unit"><b>{{ pad(countdown().years) }}</b><small>{{ i18n.t('hero.years') }}</small></div>
+          <i>:</i>
+          <div class="unit"><b>{{ pad(countdown().months) }}</b><small>{{ i18n.t('hero.months') }}</small></div>
+          <i>:</i>
+          <div class="unit"><b>{{ pad(countdown().days) }}</b><small>{{ i18n.t('hero.days') }}</small></div>
+        </div>
+      </div>
+    }
   </div>
 </section>

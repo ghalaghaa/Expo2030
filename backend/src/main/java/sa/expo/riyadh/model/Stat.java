@@ -9,14 +9,16 @@ public class Stat {
     @Column(name = "stat_value")
     private String value;
     private String label;
+    private String labelEn;
     private int sortOrder;
 
     protected Stat() {}
-    public Stat(String value, String label, int sortOrder) {
-        this.value = value; this.label = label; this.sortOrder = sortOrder;
+    public Stat(String value, String label, String labelEn, int sortOrder) {
+        this.value = value; this.label = label; this.labelEn = labelEn; this.sortOrder = sortOrder;
     }
-    public Long getId() { return id; }
-    public String getValue() { return value; }
-    public String getLabel() { return label; }
+
+    public record View(Long id, String value, String label) {}
+    public View view(Lang lang) { return new View(id, value, lang.pick(label, labelEn)); }
+
     public int getSortOrder() { return sortOrder; }
 }

@@ -1,4 +1,4 @@
-<section class="story" #sec aria-label="قصة إكسبو" [style.height.vh]="chapters().length * 100 + 100">
+<section class="story" #sec [attr.aria-label]="i18n.t('story.aria')" [style.height.vh]="chapters().length * 100 + 100">
   <div class="pin">
     <div class="scenes">
       @for (c of chapters(); track c.id) {
@@ -8,14 +8,14 @@
       }
     </div>
     <div class="shade"></div>
-    <span class="logo-x big-x" aria-hidden="true" [style.transform]="'translate(-50%, -50%) rotate(' + pos() * 8 + 'deg) translateX(' + pos() * -6 + 'vw)'"></span>
+    <span class="logo-x big-x" aria-hidden="true" [style.transform]="'translate(-50%, -50%) rotate(' + pos() * 8 * (i18n.lang() === 'ar' ? 1 : -1) + 'deg) translateX(' + pos() * (i18n.lang() === 'ar' ? -6 : 6) + 'vw)'"></span>
 
     <div class="container copy">
       @if (current(); as c) {
-        @for (k of [active()]; track k) {
+        @for (k of [active() + i18n.lang()]; track k) {
           <div class="chapter">
-            <span class="label">{{ pad(k) }} <i></i> الفصل</span>
-            <b class="figure" dir="ltr">{{ c.figure }}</b>
+            <span class="label">{{ pad(active()) }} <i></i> {{ i18n.t('story.chapter') }}</span>
+            <b class="figure num">{{ c.figure }}</b>
             <h2>{{ c.title }}</h2>
             <p>{{ c.text }}</p>
           </div>
@@ -23,13 +23,13 @@
       }
     </div>
 
-    <nav class="rail" aria-label="فصول القصة">
+    <nav class="rail" [attr.aria-label]="i18n.t('story.rail')">
       <span class="bar"><i [style.height.%]="(pos() / (chapters().length - 1 || 1)) * 100"></i></span>
       @for (c of chapters(); track c.id) {
         <button [class.on]="$index === active()" (click)="go($index)">{{ pad($index) }}</button>
       }
     </nav>
 
-    <span class="hint" [class.gone]="pos() > 0.05">مرّر لتبدأ القصة ↓</span>
+    <span class="hint" [class.gone]="pos() > 0.05">{{ i18n.t('story.hint') }}</span>
   </div>
 </section>

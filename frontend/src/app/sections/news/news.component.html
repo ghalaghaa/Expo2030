@@ -2,14 +2,14 @@
   <div class="container">
     <div class="head" appReveal>
       <div>
-        <span class="eyebrow">آخر المستجدات</span>
-        <h2 class="section-title">رحلة 2030، لحظة بلحظة.</h2>
+        <span class="eyebrow">{{ i18n.t('news.eyebrow') }}</span>
+        <h2 class="section-title">{{ i18n.t('news.title') }}</h2>
       </div>
-      <a href="#" class="btn btn-outline-dark sm">جميع الأخبار <span>←</span></a>
+      <a href="#" class="btn btn-outline-dark sm">{{ i18n.t('news.all') }} <span>{{ i18n.arrow() }}</span></a>
     </div>
 
     <div class="filters">
-      @for (f of filters; track f.key) {
+      @for (f of filters(); track f.key) {
         <button [class.on]="filter() === f.key" (click)="load(f.key)">{{ f.label }}</button>
       }
     </div>
@@ -19,14 +19,14 @@
         <li [class.on]="$index === hovered()" (mouseenter)="hovered.set($index)">
           <a href="#">
             <span class="thumb"><img [src]="a.imageUrl" alt=""></span>
-            <time>{{ a.publishedOn | date: 'd MMMM y' : '' : 'ar' }}</time>
+            <time>{{ a.publishedOn | date: 'd MMMM y' : '' : i18n.lang() }}</time>
             <h3>{{ a.title }}</h3>
             <span class="cat">{{ a.categoryLabel }}</span>
-            <span class="arrow">←</span>
+            <span class="arrow">{{ i18n.arrow() }}</span>
           </a>
         </li>
       } @empty {
-        <li class="empty">لا توجد أخبار في هذا التصنيف حالياً.</li>
+        <li class="empty">{{ i18n.t('news.empty') }}</li>
       }
     </ul>
   </div>

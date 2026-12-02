@@ -4,25 +4,25 @@
       <div class="brand">
         <div class="logo">
           <span class="logo-x"></span>
-          <span class="name"><small>إكسبو 2030</small><strong>الرياض</strong></span>
+          <span class="name"><small>{{ i18n.t('brand.top') }}</small><strong>{{ i18n.t('brand.name') }}</strong></span>
         </div>
-        <p>نجمع العالم لصناعة مستقبل الغد.</p>
-        <p class="muted">الرياض، المملكة العربية السعودية</p>
+        <p>{{ i18n.t('footer.tagline') }}</p>
+        <p class="muted">{{ i18n.t('footer.location') }}</p>
       </div>
-      @for (c of columns; track c.title) {
+      @for (c of columns(); track c.title) {
         <div class="col">
           <h4>{{ c.title }}</h4>
           @for (l of c.links; track l) { <a href="#">{{ l }}</a> }
         </div>
       }
       <div class="col bie">
-        <h4>المكتب الدولي للمعارض</h4>
-        <p>يعد المكتب الدولي للمعارض المنظمة الحكومية الدولية المسؤولة عن الإشراف على معارض إكسبو الدولية وتنظيمها، وقد تأسس بموجب اتفاقية باريس لعام 1928.</p>
+        <h4>{{ i18n.t('footer.bie') }}</h4>
+        <p>{{ i18n.t('footer.bieText') }}</p>
       </div>
     </div>
     <div class="bottom">
-      <span>© {{ year }} إكسبو 2030 الرياض. جميع الحقوق محفوظة.</span>
-      <span><a href="#">الشروط والأحكام</a> / <a href="#">سياسة الخصوصية</a></span>
+      <span>© {{ year }} {{ i18n.t('footer.rights') }}</span>
+      <span><a href="#">{{ i18n.t('footer.terms') }}</a> / <a href="#">{{ i18n.t('footer.privacy') }}</a></span>
     </div>
   </div>
 </footer>
