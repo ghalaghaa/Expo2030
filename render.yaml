@@ -1,0 +1,11 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+services:
+  - type: web
+    name: expo2030-riyadh
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/event
+    envVars:
+      - key: NEWSLETTER_DEMO
+        value: "true"
