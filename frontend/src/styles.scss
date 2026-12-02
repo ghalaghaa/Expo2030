@@ -78,3 +78,9 @@ h1, h2, h3, p { margin: 0; }
   mask: url('/assets/images/logo-x.svg') center / contain no-repeat;
 }
 .eyebrow::before { border-radius: 0; transform: rotate(45deg); width: 6px; height: 6px; }
+
+/* Numbers like "42+" keep their LTR shape but follow the page's alignment */
+.num { display: block; direction: ltr; unicode-bidi: isolate; text-align: right; }
+[dir="ltr"] .num { text-align: left; }
+/* Latin text reads better with a little less line height and tighter titles */
+[dir="ltr"] .section-title { letter-spacing: -1px; }

@@ -2,11 +2,11 @@
   <div class="container">
     <div class="head" appReveal>
       <div>
-        <span class="eyebrow">شارك في صناعة الغد</span>
-        <h2 class="section-title">كن جزءًا من حدث عالمي.</h2>
-        <p>إكسبو 2030 الرياض هو منصة للجميع: دول ومبتكرون ومنظمات ومتطوعون وكل من يطمح لبناء مستقبل أفضل.</p>
+        <span class="eyebrow">{{ i18n.t('part.eyebrow') }}</span>
+        <h2 class="section-title">{{ i18n.t('part.title') }}</h2>
+        <p>{{ i18n.t('part.text') }}</p>
       </div>
-      <a href="#" class="btn btn-outline-dark sm">جميع فرص المشاركة <span>←</span></a>
+      <a href="#" class="btn btn-outline-dark sm">{{ i18n.t('part.all') }} <span>{{ i18n.arrow() }}</span></a>
     </div>
 
     <ul class="rows" appReveal>
@@ -17,7 +17,7 @@
             <span class="num">{{ pad($index) }}</span>
             <h3>{{ o.title }}</h3>
             <p>{{ o.description }}</p>
-            <span class="arrow">←</span>
+            <span class="arrow">{{ i18n.arrow() }}</span>
           </a>
         </li>
       }

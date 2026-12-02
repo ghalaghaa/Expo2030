@@ -7,6 +7,7 @@ import sa.expo.riyadh.repository.*;
 import java.time.LocalDate;
 import java.util.List;
 
+/** Site content. Every list endpoint takes {@code ?lang=ar|en} (Arabic by default). */
 @RestController
 @RequestMapping("/api")
 public class ContentController {
@@ -40,25 +41,42 @@ public class ContentController {
     }
 
     @GetMapping("/stats")
-    public List<Stat> stats() { return stats.findAllByOrderBySortOrderAsc(); }
-
-    @GetMapping("/themes")
-    public List<Theme> themes() { return themes.findAllByOrderBySortOrderAsc(); }
-
-    @GetMapping("/participation")
-    public List<ParticipationOption> participation() { return participation.findAllByOrderBySortOrderAsc(); }
+    public List<Stat.View> stats(@RequestParam(defaultValue = "ar") String lang) {
+        Lang l = Lang.of(lang);
+        return stats.findAllByOrderBySortOrderAsc().stream().map(s -> s.view(l)).toList();
+    }
 
     @GetMapping("/story")
-    public List<StoryChapter> story() { return story.findAllByOrderBySortOrderAsc(); }
+    public List<StoryChapter.View> story(@RequestParam(defaultValue = "ar") String lang) {
+        Lang l = Lang.of(lang);
+        return story.findAllByOrderBySortOrderAsc().stream().map(c -> c.view(l)).toList();
+    }
+
+    @GetMapping("/themes")
+    public List<Theme.View> themes(@RequestParam(defaultValue = "ar") String lang) {
+        Lang l = Lang.of(lang);
+        return themes.findAllByOrderBySortOrderAsc().stream().map(t -> t.view(l)).toList();
+    }
+
+    @GetMapping("/participation")
+    public List<ParticipationOption.View> participation(@RequestParam(defaultValue = "ar") String lang) {
+        Lang l = Lang.of(lang);
+        return participation.findAllByOrderBySortOrderAsc().stream().map(o -> o.view(l)).toList();
+    }
 
     @GetMapping("/faq")
-    public List<FaqItem> faq() { return faq.findAllByOrderBySortOrderAsc(); }
+    public List<FaqItem.View> faq(@RequestParam(defaultValue = "ar") String lang) {
+        Lang l = Lang.of(lang);
+        return faq.findAllByOrderBySortOrderAsc().stream().map(q -> q.view(l)).toList();
+    }
 
     @GetMapping("/news")
-    public List<NewsArticle> news(@RequestParam(required = false) String category) {
-        if (category == null || category.isBlank() || category.equals("all")) {
-            return news.findAllByOrderByPublishedOnDesc();
-        }
-        return news.findByCategoryOrderByPublishedOnDesc(category);
+    public List<NewsArticle.View> news(@RequestParam(required = false) String category,
+                                       @RequestParam(defaultValue = "ar") String lang) {
+        Lang l = Lang.of(lang);
+        List<NewsArticle> list = (category == null || category.isBlank() || category.equals("all"))
+                ? news.findAllByOrderByPublishedOnDesc()
+                : news.findByCategoryOrderByPublishedOnDesc(category);
+        return list.stream().map(a -> a.view(l)).toList();
     }
 }

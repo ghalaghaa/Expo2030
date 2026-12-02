@@ -35,12 +35,19 @@
   &:hover { background: var(--fg); color: var(--green-900); }
 }
 .burger { display: none; }
+.lang {
+  background: none; border: 0; color: inherit; cursor: pointer; font-size: 13px; font-weight: 600;
+  min-width: 28px; height: 32px; border-radius: 8px; transition: background .2s;
+  &:hover { background: rgba(127,127,127,.15); }
+}
+:host-context([dir="ltr"]) .name strong { font-size: 16px; letter-spacing: 1px; }
+:host-context([dir="ltr"]) .name.sub strong { font-size: 12px; }
 
 @media (max-width: 960px) {
   .header { width: calc(100% - 24px); inset-block-start: 12px; }
   .bar { height: 56px; padding: 0 16px; }
   .name.sub, .sep + .name + .name { display: none; }
-  .lang, .contact { display: none; }
+  .contact { display: none; }
   .burger { display: grid; }
   .nav {
     position: absolute; inset: 66px 0 auto; flex-direction: column; gap: 0;

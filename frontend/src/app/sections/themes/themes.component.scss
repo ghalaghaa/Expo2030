@@ -44,7 +44,7 @@
   100% { box-shadow: 0 0 0 24px transparent; }
 }
 .card {
-  position: absolute; right: 26px; bottom: 26px; width: min(360px, 40%);
+  position: absolute; inset-inline-start: 26px; bottom: 26px; width: min(360px, 40%);
   padding: 20px 22px; border-radius: 16px; pointer-events: none;
   background: linear-gradient(180deg, rgba(6,20,15,.4), rgba(6,20,15,.82)); backdrop-filter: blur(8px);
   h3 { font-size: 26px; margin-top: 6px; font-weight: 600; }

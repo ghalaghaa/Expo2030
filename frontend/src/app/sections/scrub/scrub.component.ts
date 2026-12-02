@@ -1,4 +1,5 @@
-import { Component, ElementRef, HostListener, ViewChild, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, computed, inject, signal } from '@angular/core';
+import { I18nService } from '../../core/i18n.service';
 
 /**
  * "What is the World Expo" — a pinned section whose sentence lights up word by word
@@ -13,10 +14,13 @@ import { Component, ElementRef, HostListener, ViewChild, signal } from '@angular
 export class ScrubComponent {
   @ViewChild('sec', { static: true }) sec!: ElementRef<HTMLElement>;
 
-  private highlighted = new Set(['إكسبو', 'الدولي', 'للغد', 'معاً؟']);
-  words = ('منذ عام 1851، كشف إكسبو الدولي عن اختراعات غيّرت مسار التاريخ، من التلغراف والهاتف ' +
-    'إلى برج إيفل وأجهزة الكمبيوتر الأولى. واليوم يطرح سؤالاً جوهرياً واحداً: كيف نستعد للغد معاً؟')
-    .split(' ').map(text => ({ text, hl: this.highlighted.has(text) }));
+  i18n = inject(I18nService);
+
+  /** The sentence, word by word, with the words to show in green. */
+  words = computed(() => {
+    const highlighted = new Set(this.i18n.list('scrub.highlight'));
+    return this.i18n.t('scrub.text').split(' ').map(text => ({ text, hl: highlighted.has(text) }));
+  });
 
   lit = signal(0);
   progress = signal(0);
@@ -29,6 +33,6 @@ export class ScrubComponent {
     const travel = el.offsetHeight - window.innerHeight;
     const p = Math.min(1, Math.max(0, -r.top / (travel * 0.85)));
     this.progress.set(p);
-    this.lit.set(Math.round(p * this.words.length));
+    this.lit.set(Math.round(p * this.words().length));
   }
 }

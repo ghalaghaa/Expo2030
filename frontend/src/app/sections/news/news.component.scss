@@ -31,6 +31,7 @@ li.on {
   background: var(--green-800); color: #fff;
   .thumb { width: 100px; }
   .arrow { transform: translateX(-6px); }
+  :host-context([dir="ltr"]) & .arrow { transform: translateX(6px); }
 }
 .empty { padding: 40px 24px; color: var(--muted); }
 

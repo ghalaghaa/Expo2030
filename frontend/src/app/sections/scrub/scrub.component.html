@@ -1,12 +1,12 @@
-<section class="scrub" #sec aria-label="ما هو إكسبو الدولي">
+<section class="scrub" #sec [attr.aria-label]="i18n.t('scrub.eyebrow')">
   <div class="pin">
     <div class="art" aria-hidden="true">
       <img src="assets/images/scrub.jpg" alt="" [style.transform]="'scale(1.15) translateY(' + (progress() * -8) + '%)'">
     </div>
     <div class="container">
-      <span class="eyebrow">ما هو إكسبو الدولي</span>
+      <span class="eyebrow">{{ i18n.t('scrub.eyebrow') }}</span>
       <p class="text">
-        @for (w of words; track $index) {
+        @for (w of words(); track $index) {
           <span [class.on]="$index < lit()" [class.hl]="w.hl">{{ w.text }}</span>{{ ' ' }}
         }
       </p>

@@ -24,7 +24,7 @@
   i { width: 40px; height: 1px; background: currentColor; opacity: .6; }
 }
 .figure {
-  display: block; text-align: right; margin-top: 4px;
+  margin-top: 4px;
   font-size: clamp(90px, 12vw, 170px); font-weight: 700; line-height: 1; letter-spacing: -3px;
   background: linear-gradient(180deg, #fff 15%, #c9cdd1 55%, #7d8287 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -54,4 +54,20 @@ p { margin-top: 12px; line-height: 1.9; opacity: .85; max-width: 460px; }
   .copy { align-items: flex-end; padding-bottom: 90px; }
   .rail { left: 14px; }
   .big-x { opacity: .08; }
+}
+
+/* English: copy on the left, so the shade, rail and big X swap sides */
+:host-context([dir="ltr"]) {
+  .shade {
+    background:
+      linear-gradient(90deg, rgba(6,20,15,.88) 0%, rgba(6,20,15,.55) 42%, rgba(6,20,15,.1) 75%),
+      linear-gradient(0deg, rgba(6,20,15,.6), transparent 40%);
+  }
+  .big-x { left: auto; right: 0; translate: 100% 0; }
+  .rail { left: auto; right: max(24px, calc((100vw - 1280px) / 2 + 16px)); }
+  .bar { right: auto; left: -16px; }
+}
+@media (max-width: 760px) {
+  :host-context([dir="ltr"]) .shade { background: linear-gradient(0deg, rgba(6,20,15,.92) 10%, rgba(6,20,15,.4) 60%, rgba(6,20,15,.2)); }
+  :host-context([dir="ltr"]) .rail { right: 14px; }
 }
