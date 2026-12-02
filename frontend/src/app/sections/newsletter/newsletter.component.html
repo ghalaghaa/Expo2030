@@ -1,21 +1,21 @@
 <section class="newsletter" id="newsletter">
   <div class="container grid">
     <div class="text">
-      <span class="eyebrow light">النشرة الإخبارية</span>
-      <h2 class="section-title">من هنا يبدأ المستقبل.</h2>
-      <p>تابع رحلتنا نحو إكسبو 2030 الرياض. احصل على آخر المستجدات وفرص المشاركة، بينما نستعد لاستقبال العالم في 2030.</p>
+      <span class="eyebrow light">{{ i18n.t('nl.eyebrow') }}</span>
+      <h2 class="section-title">{{ i18n.t('nl.title') }}</h2>
+      <p>{{ i18n.t('nl.text') }}</p>
 
       <form (ngSubmit)="submit()" #f="ngForm">
         <input type="email" name="email" [(ngModel)]="email" required email
-               placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني">
+               [placeholder]="i18n.t('nl.placeholder')" [attr.aria-label]="i18n.t('nl.placeholder')">
         <button class="btn btn-mint" [disabled]="f.invalid || sending()">
-          {{ sending() ? 'جارٍ الإرسال…' : 'اشترك الآن' }} <span>←</span>
+          {{ sending() ? i18n.t('nl.sending') : i18n.t('nl.subscribe') }} <span>{{ i18n.arrow() }}</span>
         </button>
       </form>
       @if (result(); as r) {
         <p class="msg" [class.err]="!r.ok" role="status">{{ r.message }}</p>
       }
-      <small>بالاشتراك، توافق على سياسة الخصوصية.</small>
+      <small>{{ i18n.t('nl.consent') }}</small>
     </div>
 
     <div class="art" aria-hidden="true">

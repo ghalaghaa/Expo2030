@@ -1,8 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ContentService } from '../../core/content.service';
 import { NewsArticle } from '../../core/models';
 import { RevealDirective } from '../../core/reveal.directive';
+import { I18nService } from '../../core/i18n.service';
 
 @Component({
   selector: 'app-news',
@@ -14,20 +15,29 @@ import { RevealDirective } from '../../core/reveal.directive';
 export class NewsComponent {
   private content = inject(ContentService);
 
-  filters = [
-    { key: 'all', label: 'الكل' },
-    { key: 'international', label: 'المشاركات الدولية' },
-    { key: 'milestones', label: 'العدّ التنازلي والمحطات الرئيسية' },
-  ];
+  i18n = inject(I18nService);
+
+  filters = computed(() => {
+    this.i18n.lang();
+    return (['all', 'international', 'milestones'] as const).map(key => ({
+      key, label: this.i18n.t(`news.filter.${key}`),
+    }));
+  });
   filter = signal('all');
   articles = signal<NewsArticle[]>([]);
   hovered = signal(0);
 
-  constructor() { this.load('all'); }
+  constructor() {
+    // Reload the list (in the right language) whenever the language changes.
+    effect(() => this.fetch(this.filter(), this.i18n.lang()));
+  }
 
   load(key: string) {
-    this.filter.set(key);
     this.hovered.set(0);
-    this.content.news(key).subscribe(a => this.articles.set(a));
+    this.filter.set(key);
+  }
+
+  private fetch(key: string, lang: 'ar' | 'en') {
+    this.content.news(key, lang).subscribe(a => this.articles.set(a));
   }
 }

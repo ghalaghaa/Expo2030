@@ -2,12 +2,9 @@
   <div class="pattern" aria-hidden="true"></div>
   <div class="container">
     <div class="head" appReveal>
-      <span class="eyebrow light">اكتشف الوجهة</span>
-      <h2 class="section-title">العالم في مكان واحد.</h2>
-      <p>
-        وجهة تجمع الثقافات والابتكارات والتجارب، موزّعة على خمسة أحياء لكل موضوع من موضوعات
-        «رؤية للمستقبل». مرّر المؤشر فوق الخريطة.
-      </p>
+      <span class="eyebrow light">{{ i18n.t('themes.eyebrow') }}</span>
+      <h2 class="section-title">{{ i18n.t('themes.title') }}</h2>
+      <p>{{ i18n.t('themes.text') }}</p>
     </div>
 
     <div class="tabs" role="tablist">
@@ -20,7 +17,7 @@
     </div>
 
     <div class="map" appReveal (mouseleave)="active.set(-1)">
-      <img src="assets/images/map.jpg" alt="خريطة موقع إكسبو 2030 الرياض وأحياؤه الخمسة">
+      <img src="assets/images/map.jpg" [alt]="i18n.t('themes.mapAlt')">
       <div class="spot" [style.background]="spotlight()"></div>
       @for (t of themes(); track t.id) {
         <button class="zone" [class.on]="$index === active()"
@@ -31,19 +28,21 @@
 
       <div class="card">
         @if (current(); as t) {
-          @for (k of [active()]; track k) {
+          @for (k of [active() + i18n.lang()]; track k) {
             <div class="body">
-              <span class="count"><i [style.background]="t.color"></i>الموضوع {{ active() + 1 }} من {{ themes().length }}</span>
+              <span class="count"><i [style.background]="t.color"></i>{{ i18n.t('themes.count', { n: active() + 1, total: themes().length }) }}</span>
               <h3>{{ t.title }}</h3>
               <p>{{ t.description }}</p>
             </div>
           }
         } @else {
-          <div class="body">
-            <span class="count"><i style="background: var(--mint)"></i>الموضوع الرئيسي</span>
-            <h3>رؤية للمستقبل</h3>
-            <p>خمسة موضوعات تشكّل أحياء الموقع: التقنيات، والإنسانية، والثقافة، والتعاون، والأرض.</p>
-          </div>
+          @for (k of [i18n.lang()]; track k) {
+            <div class="body">
+              <span class="count"><i style="background: var(--mint)"></i>{{ i18n.t('themes.mainLabel') }}</span>
+              <h3>{{ i18n.t('themes.mainTitle') }}</h3>
+              <p>{{ i18n.t('themes.mainText') }}</p>
+            </div>
+          }
         }
       </div>
     </div>
