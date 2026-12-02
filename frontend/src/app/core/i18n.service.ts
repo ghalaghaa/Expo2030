@@ -6,7 +6,7 @@ export type Lang = 'ar' | 'en';
 /** All interface text, in both languages. Content from the API is localised by the backend. */
 const DICT = {
   ar: {
-    'site.title': 'إكسبو 2030 الرياض | إعادة تصميم الموقع',
+    'site.title': 'إكسبو 2030 الرياض',
     'edu.badge': 'مشروع تعليمي — غير تابع لإكسبو 2030 الرياض',
     'edu.official': 'الموقع الرسمي',
     'brand.top': 'إكسبو 2030', 'brand.name': 'الرياض', 'brand.subTop': 'إكسبو', 'brand.sub': 'الدولي',
@@ -60,7 +60,7 @@ const DICT = {
     'credits.dev': 'تطوير Full-Stack', 'credits.developer': 'غلا النمري',
   },
   en: {
-    'site.title': 'Expo 2030 Riyadh | Website Redesign',
+    'site.title': 'Expo 2030 Riyadh',
     'edu.badge': 'Educational project — not affiliated with Expo 2030 Riyadh',
     'edu.official': 'Official site',
     'brand.top': 'EXPO 2030', 'brand.name': 'RIYADH', 'brand.subTop': 'WORLD', 'brand.sub': 'EXPO',
