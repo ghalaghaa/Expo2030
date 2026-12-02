@@ -1,5 +1,6 @@
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { ContentService } from '../../core/content.service';
+import { I18nService } from '../../core/i18n.service';
 
 interface Countdown { years: number; months: number; days: number; }
 
@@ -14,7 +15,9 @@ export class HeroComponent implements OnInit, OnDestroy {
   private target = new Date(2030, 9, 1); // fallback until the API answers
   private timer?: ReturnType<typeof setInterval>;
 
-  titleWords = 'الرياض تجمع العالم برؤية للمستقبل'.split(' ');
+  i18n = inject(I18nService);
+  /** Title lines, each split into words for the staggered entrance. */
+  titleLines = computed(() => this.i18n.list('hero.title').map(line => line.split(' ')));
   countdown = signal<Countdown>(this.compute());
 
   ngOnInit() {

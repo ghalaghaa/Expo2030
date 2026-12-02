@@ -1,6 +1,7 @@
 import { Component, ElementRef, HostListener, ViewChild, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ContentService } from '../../core/content.service';
+import { I18nService } from '../../core/i18n.service';
 
 /**
  * Pinned full-screen story: each chapter's photo opens up through a growing diamond
@@ -15,6 +16,7 @@ import { ContentService } from '../../core/content.service';
 export class StoryComponent {
   @ViewChild('sec', { static: true }) sec!: ElementRef<HTMLElement>;
 
+  i18n = inject(I18nService);
   chapters = toSignal(inject(ContentService).story(), { initialValue: [] });
   /** Scroll position through the section, measured in chapters (0 … n-1). */
   pos = signal(0);
